@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ParkhouseApp.Views.HistoryPage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="History">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label Text="History" FontSize="22" />
+
+        <CollectionView ItemsSource="{Binding sessions}" HeightRequest="520">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="12" RowDefinitions="Auto,Auto" ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding spotId, StringFormat='Spot {0}'}" FontSize="16" />
+                        <Label Grid.Column="1" Text="{Binding price, StringFormat='CHF {0:F2}'}" />
+                        <Label Grid.Row="1" Grid.ColumnSpan="2"
+                               Opacity="0.7"
+                               Text="{Binding startTime, StringFormat='Start: {0:dd.MM HH:mm}'}" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Refresh" Command="{Binding refreshCommand}" />
+    </VerticalStackLayout>
+</ContentPage>

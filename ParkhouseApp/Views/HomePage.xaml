@@ -1,0 +1,33 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage
+    x:Class="ParkhouseApp.Views.HomePage"
+    xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+    xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+    Title="Home">
+
+    <VerticalStackLayout Padding="16" Spacing="12">
+        <Label Text="Parkplätze" FontSize="22" />
+
+        <CollectionView ItemsSource="{Binding spots}"
+                        SelectedItem="{Binding selectedSpot, Mode=TwoWay}"
+                        SelectionMode="Single"
+                        HeightRequest="420">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Grid Padding="12" ColumnDefinitions="*,Auto">
+                        <Label Text="{Binding id}" FontSize="18" />
+                        <Label Grid.Column="1"
+                               Text="{Binding isOccupied, StringFormat='Belegt: {0}'}"
+                               Opacity="0.7" />
+                    </Grid>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+
+        <Button Text="Session starten"
+                Command="{Binding startCommand}"
+                IsEnabled="{Binding canStart}" />
+
+        <Button Text="Refresh" Command="{Binding refreshCommand}" />
+    </VerticalStackLayout>
+</ContentPage>
